@@ -82,12 +82,13 @@ footer{margin-top:38px;border-top:1px solid var(--line);padding-top:18px;color:v
   </footer>
 </main>
 <script src="./prompts.js"></script>
+<script src="./external-game-prompts.js"></script>
 <script>
 const PAGE_SIZE=60;
 const esc=value=>String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
 const safeUrl=value=>{try{const url=new URL(value);return url.protocol==="https:"||url.protocol==="http:"?url.href:""}catch{return""}};
 const RAW_GAMES_URL="https://raw.githubusercontent.com/chloemflowers/awesome-claude-fable-5-2-game/main/directory/directory.json";
-const PROMPTS=window.GALLERY_PROMPTS||[];
+const PROMPTS=[...(window.GALLERY_PROMPTS||[]),...(window.GALLERY_EXTRA_PROMPTS||[])];
 const state={view:"games",filter:"all",query:"",shown:PAGE_SIZE,games:[],prompts:[],updated:""};
 const grid=document.querySelector("#grid"),filters=document.querySelector("#filters"),count=document.querySelector("#count"),more=document.querySelector("#more");
 
